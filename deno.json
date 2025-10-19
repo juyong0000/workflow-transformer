@@ -1,0 +1,20 @@
+{
+  "tasks": {
+    "start": "deno run --allow-all src/main.ts",
+    "test": "deno test --allow-all",
+    "parse": "deno run --allow-all src/agents/parser.ts",
+    "generate": "deno run --allow-all src/agents/code-generator.ts",
+    "qa": "deno run --allow-all src/agents/qa-engineer.ts",
+    "devops": "deno run --allow-all src/agents/devops-agent.ts",
+    "orchestrate": "deno run --allow-all src/agents/orchestrator.ts"
+  },
+  "imports": {
+    "std/": "https://deno.land/std@0.168.0/",
+    "supabase": "https://esm.sh/@supabase/supabase-js@2"
+  },
+  "compilerOptions": {
+    "allowJs": true,
+    "lib": ["deno.window"],
+    "strict": true
+  }
+}

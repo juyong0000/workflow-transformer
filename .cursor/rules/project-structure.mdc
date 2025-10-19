@@ -1,0 +1,38 @@
+---
+alwaysApply: true
+---
+# n8n to Supabase 멀티 에이전트 시스템 프로젝트 구조
+
+## 핵심 디렉토리 구조
+- `src/agents/` - 5개 핵심 에이전트 구현체
+  - [orchestrator.ts](mdc:src/agents/orchestrator.ts) - 전체 프로세스 관리자
+  - [parser.ts](mdc:src/agents/parser.ts) - n8n 워크플로우 분석가  
+  - [code-generator.ts](mdc:src/agents/code-generator.ts) - Supabase 엣지 펑션 개발자
+  - [qa-engineer.ts](mdc:src/agents/qa-engineer.ts) - 테스트 자동화
+  - [devops-agent.ts](mdc:src/agents/devops-agent.ts) - Git/GitHub 관리자
+
+- `src/types/` - 타입 정의
+  - [n8n.ts](mdc:src/types/n8n.ts) - n8n 워크플로우 타입
+  - [ir.ts](mdc:src/types/ir.ts) - 중간 표현(IR) 타입
+  - [supabase.ts](mdc:src/types/supabase.ts) - Supabase 관련 타입
+
+- `src/templates/` - 코드 템플릿
+  - [edge-function.ts](mdc:src/templates/edge-function.ts) - Supabase 엣지 펑션 템플릿
+  - [test-template.ts](mdc:src/templates/test-template.ts) - 테스트 코드 템플릿
+
+- `src/utils/` - 유틸리티 함수
+  - [git-helper.ts](mdc:src/utils/git-helper.ts) - Git 작업 헬퍼
+  - [github-api.ts](mdc:src/utils/github-api.ts) - GitHub API 클라이언트
+  - [supabase-client.ts](mdc:src/utils/supabase-client.ts) - Supabase 클라이언트
+
+## 에이전트 간 데이터 흐름
+1. Orchestrator → Parser: n8n JSON 분석 요청
+2. Parser → Code Generator: IR 전달
+3. Code Generator → QA Engineer: 생성된 코드 전달
+4. QA Engineer → DevOps Agent: 테스트 통과 시 배포 요청
+5. DevOps Agent → GitHub: 자동 배포 트리거
+
+## 메인 진입점
+- [index.ts](mdc:index.ts) - 애플리케이션 진입점
+- [deno.json](mdc:deno.json) - Deno 설정 파일
+- [.github/workflows/deploy.yml](mdc:.github/workflows/deploy.yml) - CI/CD 워크플로우
